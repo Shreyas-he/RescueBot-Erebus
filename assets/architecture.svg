@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 580" width="1100" height="580" role="img" aria-label="RescueBot System Architecture">
+  <rect width="1100" height="580" rx="14" fill="#071120"/>
+  <rect x="2" y="2" width="1096" height="576" rx="12" fill="none" stroke="#1e3a5f" stroke-width="2"/>
+  <text x="550" y="36" fill="#f8fafc" font-family="Segoe UI,Arial,sans-serif" font-size="20" font-weight="700" text-anchor="middle">RescueBot Software &amp; Sensor Architecture (Erebus v26.1)</text>
+
+  <!-- Layer 1: Hardware -->
+  <rect x="30" y="58" width="1040" height="72" rx="10" fill="#0d1e36" stroke="#0891b2" stroke-width="1.5"/>
+  <text x="48" y="80" fill="#22d3ee" font-family="Segoe UI,Arial,sans-serif" font-size="12" font-weight="700">WEBOTS HARDWARE SENSORS &amp; ACTUATORS (2950/3000 Custom Config)</text>
+  <g font-family="ui-monospace,Consolas,monospace" font-size="12" fill="#e2e8f0" text-anchor="middle">
+    <rect x="48" y="90" width="155" height="28" rx="6" fill="#132c4e"/><text x="125" y="108">wheel1/2 Motors+Enc</text>
+    <rect x="215" y="90" width="130" height="28" rx="6" fill="#132c4e"/><text x="280" y="108">LiDAR (360°)</text>
+    <rect x="357" y="90" width="145" height="28" rx="6" fill="#132c4e"/><text x="429" y="108">GPS + InertialUnit</text>
+    <rect x="514" y="90" width="145" height="28" rx="6" fill="#132c4e"/><text x="586" y="108">Colour Sensor</text>
+    <rect x="671" y="90" width="195" height="28" rx="6" fill="#132c4e"/><text x="768" y="108">camera_left/right (64x64)</text>
+    <rect x="878" y="90" width="174" height="28" rx="6" fill="#132c4e"/><text x="965" y="108">Emitter / Receiver</text>
+  </g>
+
+  <!-- Layer 2: HAL -->
+  <rect x="30" y="146" width="1040" height="50" rx="10" fill="#0b233d" stroke="#14b8a6" stroke-width="1.5"/>
+  <text x="550" y="176" fill="#5eead4" font-family="Segoe UI,Arial,sans-serif" font-size="14" font-weight="700" text-anchor="middle">Hardware Abstraction Layer (hal.py) + Unified SensorSuite &amp; CameraAcquisition (sensors.py, camera.py)</text>
+
+  <!-- Layer 3: Perception / Localization / Environment -->
+  <g font-family="Segoe UI,Arial,sans-serif">
+    <rect x="30" y="214" width="330" height="122" rx="10" fill="#0d1e36" stroke="#22d3ee" stroke-width="1.5"/>
+    <text x="195" y="238" fill="#22d3ee" font-size="14" font-weight="700" text-anchor="middle">Localization &amp; Terrain</text>
+    <text x="195" y="262" fill="#cbd5e1" font-size="12" text-anchor="middle">RobotLocalizer (localization.py)</text>
+    <text x="195" y="280" fill="#94a3b8" font-size="11" text-anchor="middle">GPS + IMU Yaw + Encoder Slip Guard + Y-Drop</text>
+    <text x="195" y="302" fill="#cbd5e1" font-size="12" text-anchor="middle">TerrainClassifier &amp; ObstacleObserver</text>
+    <text x="195" y="320" fill="#94a3b8" font-size="11" text-anchor="middle">Floor/Trap/Swamp/Checkpoint/Passages + Swept LiDAR</text>
+
+    <rect x="385" y="214" width="330" height="122" rx="10" fill="#0d1e36" stroke="#22d3ee" stroke-width="1.5"/>
+    <text x="550" y="238" fill="#22d3ee" font-size="14" font-weight="700" text-anchor="middle">Computer Vision &amp; Registry</text>
+    <text x="550" y="262" fill="#cbd5e1" font-size="12" text-anchor="middle">VictimRecognizer &amp; CognitiveRecognizer</text>
+    <text x="550" y="280" fill="#94a3b8" font-size="11" text-anchor="middle">Adaptive ROI + Templates (H/S/U) | 5-Ring HSV (F/P/C/O)</text>
+    <text x="550" y="302" fill="#cbd5e1" font-size="12" text-anchor="middle">TargetLocalizer &amp; TargetRegistry</text>
+    <text x="550" y="320" fill="#94a3b8" font-size="11" text-anchor="middle">Camera FOV + LiDAR Range Fusion + Kalman Refinement</text>
+
+    <rect x="740" y="214" width="330" height="122" rx="10" fill="#0d1e36" stroke="#22d3ee" stroke-width="1.5"/>
+    <text x="905" y="238" fill="#22d3ee" font-size="14" font-weight="700" text-anchor="middle">Hybrid World Model</text>
+    <text x="905" y="262" fill="#cbd5e1" font-size="12" text-anchor="middle">MazeMap (maze_map.py)</text>
+    <text x="905" y="280" fill="#94a3b8" font-size="11" text-anchor="middle">0.12 m Tile+Edge Graph + 0.06 m Sub-Quadrants</text>
+    <text x="905" y="302" fill="#cbd5e1" font-size="12" text-anchor="middle">MapAnswer 4x4 Matrix Exporter</text>
+    <text x="905" y="320" fill="#94a3b8" font-size="11" text-anchor="middle">Subgrid Wall Carve/Confirm + Target Wall Snapping</text>
+  </g>
+
+  <!-- Layer 4: Decision, Rescue & Watchdog -->
+  <g font-family="Segoe UI,Arial,sans-serif">
+    <rect x="30" y="356" width="510" height="104" rx="10" fill="#0f2542" stroke="#14b8a6" stroke-width="1.5"/>
+    <text x="285" y="382" fill="#5eead4" font-size="14" font-weight="700" text-anchor="middle">Autonomous Exploration &amp; Planning (exploration.py, path_planner.py)</text>
+    <text x="285" y="406" fill="#cbd5e1" font-size="12" text-anchor="middle">14-State FSM: DFS Frontier Search + Turn/Swamp-Weighted Dijkstra</text>
+    <text x="285" y="426" fill="#94a3b8" font-size="11" text-anchor="middle">Edge Reconciliation | Endgame Optimization | Dynamic Game-Time Reserve</text>
+    <text x="285" y="446" fill="#94a3b8" font-size="11" text-anchor="middle">Autonomous Return-to-Start + Map (&apos;M&apos;) + Exit (&apos;E&apos;) Completion</text>
+
+    <rect x="560" y="356" width="510" height="104" rx="10" fill="#0f2542" stroke="#14b8a6" stroke-width="1.5"/>
+    <text x="815" y="382" fill="#5eead4" font-size="14" font-weight="700" text-anchor="middle">Rescue Coordinator &amp; Safety (rescue_coordinator.py, watchdog.py)</text>
+    <text x="815" y="406" fill="#cbd5e1" font-size="12" text-anchor="middle">Geometry-Aware Multi-Candidate Approach + Close-Range Reacquisition</text>
+    <text x="815" y="426" fill="#94a3b8" font-size="11" text-anchor="middle">Fine Positioning (&lt;= 0.062 m safety target) + >= 1.0 s Stationary Dwell</text>
+    <text x="815" y="446" fill="#94a3b8" font-size="11" text-anchor="middle">Anti-LoP Watchdog + Motion Progress/Slip Guard + 9B Packet Eligibility</text>
+  </g>
+
+  <!-- Layer 5: Control & Supervisor Protocol -->
+  <rect x="30" y="478" width="1040" height="72" rx="10" fill="#0d1e36" stroke="#38bdf8" stroke-width="1.5"/>
+  <text x="550" y="504" fill="#38bdf8" font-family="Segoe UI,Arial,sans-serif" font-size="14" font-weight="700" text-anchor="middle">Closed-Loop Motion Control (kinematics.py)  &amp;  Official Erebus Protocol (comms.py, rescue_reporting.py)</text>
+  <text x="550" y="530" fill="#cbd5e1" font-family="ui-monospace,Consolas,monospace" font-size="12" text-anchor="middle">Differential PID Velocity &amp; Heading Control  |  9-Byte (i,i,c) Victim Packets  |  &apos;M&apos; Matrix Eval  |  &apos;E&apos; Exit Bonus  |  &apos;G&apos; Score Sync</text>
+</svg>
