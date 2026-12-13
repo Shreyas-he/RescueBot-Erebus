@@ -155,19 +155,32 @@ class Phase101StandaloneStartupTests(unittest.TestCase):
         self.assertIn("Live Reports Sent=0", proc_off.stdout)
 
     def test_bundle_ast_clean_imports_and_no_personal_paths(self) -> None:
-        for path in (UPLOAD_CTRL, DIST_CTRL):
-            txt = path.read_text(encoding="utf-8")
-            tree = ast.parse(txt, filename=str(path))
-            bad = [
-                n for n in ast.walk(tree)
-                if (isinstance(n, ast.ImportFrom) and n.module and "rescue_bot" in n.module)
-                or (isinstance(n, ast.Import) and any("rescue_bot" in a.name for a in n.names))
-            ]
-            self.assertEqual(bad, [], msg=f"Unresolved internal imports in {path}")
-            for hit in ("C:\\Erebus", "Shreyas", "C:\\Users"):
-                self.assertNotIn(hit.lower(), txt.lower())
-        self.assertIn("STANDALONE_COMPETITION_DEFAULT: bool = True", UPLOAD_CTRL.read_text(encoding="utf-8"))
-        self.assertIn("STANDALONE_COMPETITION_DEFAULT: bool = False", DIST_CTRL.read_text(encoding="utf-8"))
+        from tools.bundle_controller import bundle_controller
+
+        with tempfile.TemporaryDirectory() as tmp:
+            dist_path = (
+                DIST_CTRL
+                if DIST_CTRL.exists()
+                else bundle_controller(
+                    REPO_ROOT / "rescue_bot",
+                    Path(tmp) / "rescue_bot_bundled.py",
+                )
+            )
+            for path, expected_default in ((UPLOAD_CTRL, True), (dist_path, False)):
+                txt = path.read_text(encoding="utf-8")
+                tree = ast.parse(txt, filename=str(path))
+                bad = [
+                    n for n in ast.walk(tree)
+                    if (isinstance(n, ast.ImportFrom) and n.module and "rescue_bot" in n.module)
+                    or (isinstance(n, ast.Import) and any("rescue_bot" in a.name for a in n.names))
+                ]
+                self.assertEqual(bad, [], msg=f"Unresolved internal imports in {path}")
+                for hit in ("C:\\Erebus", "Shreyas", "C:\\Users"):
+                    self.assertNotIn(hit.lower(), txt.lower())
+                self.assertIn(
+                    f"STANDALONE_COMPETITION_DEFAULT: bool = {expected_default}",
+                    txt,
+                )
 
 
 if __name__ == "__main__":
