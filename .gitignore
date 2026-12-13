@@ -1,0 +1,41 @@
+# Byte-compiled / Python caches
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# IDE & OS metadata
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Secrets & environment config
+.env
+.env.*
+*.pem
+*.key
+
+# Runtime logs, backups, build & temporary outputs
+debug/
+backups/
+dist/
+final_submission/
+scratch/
+*.log
+*.tmp
+
+# Official third-party simulator / world files (never committed)
+game/
+Webots/
+Erebus/
+custom_robot.proto
+*answer*.json
+*map_sol*

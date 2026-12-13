@@ -1,0 +1,5 @@
+# Runtime dependencies for RescueBot (Python 3.11, Webots R2023b / Erebus v26.1)
+# Webots provides the `controller` Python API at simulation runtime.
+numpy>=1.26.0
+opencv-python>=4.9.0
+pillow>=10.0.0

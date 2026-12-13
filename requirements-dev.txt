@@ -1,0 +1,4 @@
+-r requirements.txt
+# Development, testing & static verification tools (Python standard-library unittest is used)
+# Optional linters/checkers if desired locally:
+# pyrefly

@@ -1,0 +1,100 @@
+{
+  "wheel_left": {
+    "name": "Wheel",
+    "dictName": "Wheel Left",
+    "customName": "wheel1",
+    "x": -260,
+    "y": 15,
+    "z": 0,
+    "rx": 0,
+    "ry": -1,
+    "rz": 0,
+    "a": 1.5707963267948966
+  },
+  "wheel_right": {
+    "name": "Wheel",
+    "dictName": "Wheel Right",
+    "customName": "wheel2",
+    "x": 260,
+    "y": 15,
+    "z": 0,
+    "rx": 0,
+    "ry": -1,
+    "rz": 0,
+    "a": 1.5707963267948966
+  },
+  "lidar": {
+    "name": "Lidar",
+    "dictName": "Lidar",
+    "customName": "lidar",
+    "x": 0,
+    "y": 275,
+    "z": 0,
+    "rx": -0.5773502691896258,
+    "ry": -0.5773502691896258,
+    "rz": -0.5773502691896258,
+    "a": 2.0943951023931953
+  },
+  "gps": {
+    "name": "GPS",
+    "dictName": "GPS",
+    "customName": "gps",
+    "x": 0,
+    "y": 115,
+    "z": 0,
+    "rx": -0.5773502691896258,
+    "ry": 0.5773502691896258,
+    "rz": 0.5773502691896258,
+    "a": 2.0943951023931953
+  },
+  "inertial_unit": {
+    "name": "InertialUnit",
+    "dictName": "Inertial Unit",
+    "customName": "inertial_unit",
+    "x": 0,
+    "y": 115,
+    "z": 0,
+    "rx": -0.5773502691896258,
+    "ry": 0.5773502691896258,
+    "rz": 0.5773502691896258,
+    "a": 2.0943951023931953
+  },
+  "colour_sensor": {
+    "name": "Colour sensor",
+    "dictName": "Colour Sensor",
+    "customName": "colour_sensor",
+    "x": 0,
+    "y": 95,
+    "z": -300,
+    "rx": 0,
+    "ry": -1,
+    "rz": 0,
+    "a": 1.5707963267948966
+  },
+  "camera_left": {
+    "name": "Camera",
+    "dictName": "Camera Left",
+    "customName": "camera_left",
+    "custom": [64, 64],
+    "x": -120,
+    "y": 95,
+    "z": -370,
+    "rx": -0.410726,
+    "ry": 0.644711,
+    "rz": 0.644711,
+    "a": 2.362155
+  },
+  "camera_right": {
+    "name": "Camera",
+    "dictName": "Camera Right",
+    "customName": "camera_right",
+    "custom": [64, 64],
+    "x": 120,
+    "y": 95,
+    "z": -370,
+    "rx": -0.742942,
+    "ry": 0.473306,
+    "rz": 0.473306,
+    "a": 1.863656
+  }
+}
