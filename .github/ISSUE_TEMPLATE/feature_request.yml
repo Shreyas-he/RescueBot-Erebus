@@ -1,0 +1,12 @@
+name: Feature / Improvement Request
+description: Propose an enhancement for navigation, vision, or tooling
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: summary
+    attributes:
+      label: Motivation & Proposal
+      description: Describe the improvement and which subsystem it affects
+    validations:
+      required: true

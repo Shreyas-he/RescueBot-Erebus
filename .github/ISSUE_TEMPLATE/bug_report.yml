@@ -1,0 +1,24 @@
+name: Bug Report
+description: Report a navigation, perception, mapping, or packaging issue
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: textarea
+    id: description
+    attributes:
+      label: Description
+      description: Clear summary of the unexpected behavior
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      placeholder: "Windows 11, Webots R2023b, Erebus v26.1, Python 3.11"
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Console Logs or GameLog Excerpt
+      render: text

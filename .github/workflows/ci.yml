@@ -1,0 +1,47 @@
+name: RescueBot CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: "pip"
+
+      - name: Install runtime and test dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements-dev.txt
+
+      - name: Compile modular source, tools, tests, and release controller
+        run: |
+          python -m compileall -q rescue_bot tools tests release
+
+      - name: Validate custom robot configuration JSON (2950/3000 budget)
+        run: |
+          python -c "from rescue_bot.hal import validate_custom_robot_config; v = validate_custom_robot_config('robot_config/custom_robot_2950.json'); print('valid=', v.valid, 'cost=', v.total_cost, '/', v.budget); assert v.valid and v.total_cost == 2950"
+
+      - name: Build bundle and verify SHA-256 consistency with release artifact
+        run: |
+          python tools/bundle_controller.py --out-file /tmp/verify_release.py --competition-entry --build-id phase8_6_standalone_2950
+          python tools/bundle_controller.py
+          python -c "import hashlib, pathlib; a = hashlib.sha256(pathlib.Path('release/rescue_bot_controller.py').read_bytes()).hexdigest(); b = hashlib.sha256(pathlib.Path('/tmp/verify_release.py').read_bytes()).hexdigest(); print('release_sha256=', a); assert a == b, f'Mismatch: {a} vs {b}'"
+
+      - name: Verify standalone offline perception benchmark (zero live packets)
+        run: |
+          python release/rescue_bot_controller.py --perception-offline-test
+
+      - name: Run non-simulator automated regression suite (unittest)
+        run: |
+          python -m unittest discover -s tests -v
